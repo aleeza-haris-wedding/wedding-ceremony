@@ -417,6 +417,7 @@ box-shadow:0 1px 0 rgba(255,240,190,.5) inset,0 2px 5px rgba(0,0,0,.35);opacity:
 
 
 
+<script>document.write('<script src="names.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -527,6 +528,8 @@ var UR={"akhlaq": "اخلاق"};
   var c=m[1].toLowerCase(),w=m[2].toLowerCase().split("-").filter(Boolean),fem=false;
   if(w[0]==="mohtarma"){fem=true;w.shift()}
   if(!w.length)return;
+  var NM=window.NAMES||{},en=NM[m[2].toLowerCase()]||null;
+  if(en&&en.u&&!uq)uq=en.u;
   uq=uq.replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/\u0647/g,"\u06C1").replace(/\u0629/g,"\u06C3");
   var slug=w.join("-"),ur=uq||UR[slug];
   var tg=document.getElementById("tg"),n=document.getElementById("tgn"),s=document.getElementById("tgs"),b=document.getElementById("tgb"),g=document.getElementById("gin");
@@ -538,7 +541,7 @@ var UR={"akhlaq": "اخلاق"};
     b.textContent="برائے";tg.classList.add("ur");g.classList.add("ur");
     n.className="nm";n.style.fontSize=full.length>26?"15px":(full.length>20?"17px":"19px");
   }else{
-    var nm=w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(" ");
+    var nm=(en&&en.r)||w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(" ");
     full=(fem?"Mohtarma ":"Janab ")+nm+(fem?" sahiba":" sahab");
     sub=c==="2"?"ba-maa hamrah":(c==="f"?"ba-maa ahl-e-khana":"");
     line=full+(c==="f"?",\naap aur ahl-e-khana ka intezar rahega":(c==="2"?",\naap aur aap ke hamrah ka intezar rahega":",\naap ka intezar rahega"));

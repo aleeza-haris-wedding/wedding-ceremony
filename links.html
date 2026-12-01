@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<script>document.write('<script src="names.js?v='+Date.now()+'"><\/script>')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap">
@@ -47,6 +48,9 @@ td .b{padding:6px 12px;font-size:13px}
 .ur{unicode-bidi:isolate}
 td.ur{font-size:17px;line-height:1.9}
 @media(max-width:600px){th:nth-child(3),td:nth-child(3){display:none}td .a{flex-direction:column;align-items:stretch}td .b{text-align:center}}
+.nf.pend{border-color:#f0a35a;box-shadow:0 0 0 2px #f0a35a55}
+#nfs b{color:var(--gold)}
+.pn{display:inline-block;margin-top:3px;font-size:12px;color:#f0a35a}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#3a0f1d;padding:9px 20px;border-radius:30px;font-weight:bold;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
@@ -64,6 +68,13 @@ details summary{cursor:pointer;color:var(--gold)}
     <p class="hint">GitHub par yeh page khula ho to yeh khud bhar jata hai.</p>
     <label>WhatsApp message <small>— {naam} aur {link} khud lag jayenge</small></label>
     <textarea id="msg" style="min-height:96px"></textarea>
+  </div>
+
+  <div class="box nf" id="nf">
+    <label style="margin-top:0">Urdu naamon ki file (names.js)</label>
+    <p class="hint" id="nfs"></p>
+    <div class="btns" style="margin-top:10px"><button class="b p" id="nfd">names.js download karein</button></div>
+    <p class="hint">Urdu naam link mein nahi jate, is file mein rehte hain. Naye Urdu naam daalne ke baad yeh file download kar ke GitHub par <b>index.html ke saath</b> upload karein — phir link bhejein.</p>
   </div>
 
   <div class="tabs"><button id="t1" class="on">Aik mehmaan</button><button id="t2">Bohat se mehmaan (list)</button></div>
@@ -132,20 +143,32 @@ function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p
 function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
 function make(o){
   var s=slug(o.n);if(!s)return null;
-  var code=o.c+"-"+(o.f?"mohtarma-":"")+s;
-  if(o.u)code+="~"+encodeURIComponent(o.u.replace(/\s+/g,"-"));
+  var base0=(o.f?"mohtarma-":"")+s,key=base0,rn=title(o.n),ent=o.u?{u:o.u,r:rn}:null,i=2;
+  while(DB[key]&&!(ent?(DB[key].u===ent.u):!DB[key].u))key=base0+"-"+(i++);
+  if(!ent&&key!==base0)ent={r:rn};
+  var code=o.c+"-"+key;
   var nm=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":" صاحب")):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" sahiba":" sahab"));
   var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" sahiba":" sahab");
   var link=base()+"#"+code;
   var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{link\}/g,link);
   var wa="https://wa.me/"+(o.p||"")+"?text="+encodeURIComponent(txt);
-  return {link:link,tag:nm,sub:o.c==="2"?(o.u?"بمع ہمراہ":"ba-maa hamrah"):(o.c==="f"?(o.u?"بمع اہلِ خانہ":"ba-maa ahl-e-khana"):""),wa:wa,greet:greet}
+  return {key:key,ent:ent,link:link,tag:nm,sub:o.c==="2"?(o.u?"بمع ہمراہ":"ba-maa hamrah"):(o.c==="f"?(o.u?"بمع اہلِ خانہ":"ba-maa ahl-e-khana"):""),wa:wa,greet:greet}
 }
+var SITE=window.NAMES||{},DB={};
+try{DB=JSON.parse(get("bc_names")||"{}")||{}}catch(e){DB={}}
+Object.keys(SITE).forEach(function(k){if(!DB[k])DB[k]=SITE[k]});
+function same(a,b){return !!a&&!!b&&(a.u||"")===(b.u||"")&&(a.r||"")===(b.r||"")}
+function pending(){return Object.keys(DB).filter(function(k){return !same(DB[k],SITE[k])})}
+function nfShow(){var p=pending(),t=Object.keys(DB).length;
+  $("nfs").innerHTML="File mein <b>"+t+"</b> naam."+(p.length?" <b style=\"color:#f0a35a\">"+p.length+" naye naam abhi GitHub par upload nahi huay</b> — un mehmaanon ke card par naam tab tak English mein aayega.":" Sab naam GitHub par mojood hain ✓");
+  $("nf").classList.toggle("pend",p.length>0)}
+function commit(r){if(r&&r.key&&r.ent&&!same(DB[r.key],r.ent)){DB[r.key]=r.ent;put("bc_names",JSON.stringify(DB));nfShow()}}
 function toast(){var t=$("toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1300)}
 function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(toast,function(){fb(t)})}else fb(t)}
 function fb(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast()}catch(e){}a.remove()}
 
 /* single */
+var cur=null;
 function upd(){
   if(!$("p2").hidden){return}
   var cn=clean($("n").value),f=$("g").value==="f"||cn.f;
@@ -159,11 +182,12 @@ function upd(){
   $("pv").innerHTML="Tag par: <b class=\""+(/[؀-ۿ]/.test(r.tag)?"ur":"")+"\"></b>";
   $("pv").querySelector("b").textContent=r.tag+(r.sub?" — "+r.sub:"");
   $("o1").hidden=false;
-  $("o1").dataset.link=r.link
+  $("o1").dataset.link=r.link;cur=r;
 }
 $("u").addEventListener("change",function(){var v=fixU(this.value);if(v!==this.value)this.value=v});
 ["n","u","g","c","ph"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
-$("cp").onclick=function(){copy($("o1").dataset.link)};
+$("cp").onclick=function(){commit(cur);copy($("o1").dataset.link)};
+$("wa").addEventListener("click",function(){commit(cur)});$("op").addEventListener("click",function(){commit(cur)});
 
 /* tabs */
 $("t1").onclick=function(){$("t1").classList.add("on");$("t2").classList.remove("on");$("p1").hidden=false;$("p2").hidden=true;upd()};
@@ -186,7 +210,7 @@ $("gen").onclick=function(){
       else if(!o.n){var cn=clean(x);o.n=cn.n;o.f=cn.f}
     });
     var r=o.n?make(o):null;
-    if(r){r.o=o;rows.push(r)}else bad.push(i+1)
+    if(r){r.o=o;commit(r);rows.push(r)}else bad.push(i+1)
   });
   var tb=$("tb");tb.innerHTML="";
   rows.forEach(function(r,i){
@@ -208,6 +232,13 @@ $("csv").onclick=function(){
   rows.forEach(function(r,i){out+=[i+1,r.greet,r.tag,r.o.c==="1"?"Akele":(r.o.c==="2"?"Hamrah":"Ahl-e-Khana"),r.o.p,r.link,r.wa].map(q).join(",")+"\n"});
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv;charset=utf-8"}));a.download="barat-invitation-links.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)
 };
+$("nfd").onclick=function(){
+  var keys=Object.keys(DB).sort(),o={};keys.forEach(function(k){o[k]=DB[k]});
+  var txt="/* Urdu naam — links.html se bani file. Isay index.html ke saath GitHub par upload karein. */\nwindow.NAMES="+JSON.stringify(o,null,1)+";\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript;charset=utf-8"}));a.download="names.js";document.body.appendChild(a);a.click();
+  SITE=JSON.parse(JSON.stringify(o));nfShow();$("nfs").innerHTML+="<br><b>names.js download ho gayi — ab isay GitHub par upload karein.</b>";
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+nfShow();
 upd();
 })();
 </script>
