@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap">
 <title>Invitation Link Banao — Aleeza &amp; Muhammad Haris</title>
 <style>
 :root{--bg:#2a0b14;--card:#3a1220;--line:#c9a24a;--gold:#e8c872;--ink:#f1e2cc;--mut:#cdb79a;--in:#1f0710}
@@ -20,7 +23,8 @@ label{display:block;font-size:14px;color:var(--gold);margin:12px 0 5px}
 label small{color:var(--mut);font-weight:normal}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:9px;border:1.5px solid #8a6a2a;background:var(--in);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.ur{direction:rtl;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Urdu Typesetting",serif;font-size:19px}
+.ur{direction:rtl;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;font-size:18px;line-height:2.2;font-style:normal}
+input.ur{padding-top:4px;padding-bottom:4px}
 textarea{min-height:170px;resize:vertical}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:560px){.g2{grid-template-columns:1fr}}
@@ -121,7 +125,8 @@ $("msg").oninput=function(){put("bc_msg",this.value);upd()};
 function base(){var b=$("base").value.trim();if(!b)return "";if(!/^https?:\/\//i.test(b))b="https://"+b;b=b.replace(/index\.html?$/i,"");if(!/\/$/.test(b))b+="/";return b}
 var TITLE=/^(janab|jnab|mohtarma|muhtarma|mr|mrs|ms|miss)\.?\s+/i,TAIL=/\s+(sahab|sahib|saheb|sahiba|sahiba|sb)\.?$/i;
 function clean(n){n=n.trim().replace(/\s+/g," ");var f=false,m;while((m=TITLE.exec(n))){if(/^(mohtarma|muhtarma|mrs|ms|miss)/i.test(m[1]))f=true;n=n.slice(m[0].length)}n=n.replace(TAIL,"");return {n:n,f:f}}
-function cleanU(u){return u.trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"").replace(/\s+(صاحبہ|صاحب)$/,"")}
+function fixU(u){return u.replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/\u0647/g,"\u06C1").replace(/\u0629/g,"\u06C3")}
+function cleanU(u){return fixU(u).trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"").replace(/\s+(صاحبہ|صاحب)$/,"")}
 function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p=p.slice(2);if(/^0/.test(p))p="92"+p.slice(1);else if(/^3\d{9}$/.test(p))p="92"+p;return p}
 function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
@@ -156,6 +161,7 @@ function upd(){
   $("o1").hidden=false;
   $("o1").dataset.link=r.link
 }
+$("u").addEventListener("change",function(){var v=fixU(this.value);if(v!==this.value)this.value=v});
 ["n","u","g","c","ph"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
 $("cp").onclick=function(){copy($("o1").dataset.link)};
 
