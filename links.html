@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation Link Banao — Aleeza &amp; Muhammad Haris</title>
+<style>
+:root{--bg:#2a0b14;--card:#3a1220;--line:#c9a24a;--gold:#e8c872;--ink:#f1e2cc;--mut:#cdb79a;--in:#1f0710}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#5c1a2e,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 14px 60px}
+h1{margin:0 0 4px;color:var(--gold);font-weight:normal;font-style:italic;font-size:30px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 18px;font-size:15px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tabs button{flex:1;max-width:230px;padding:10px;border-radius:30px;border:1.5px solid var(--line);background:transparent;color:var(--gold);font:inherit;cursor:pointer}
+.tabs button.on{background:linear-gradient(100deg,#c9a24a,#f0d58a,#c9a24a);color:#3a0f1d;font-weight:bold}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:14px;color:var(--gold);margin:12px 0 5px}
+label small{color:var(--mut);font-weight:normal}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:9px;border:1.5px solid #8a6a2a;background:var(--in);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.ur{direction:rtl;font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Urdu Typesetting",serif;font-size:19px}
+textarea{min-height:170px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.b{padding:10px 18px;border-radius:30px;border:1.5px solid var(--line);background:transparent;color:var(--gold);font:inherit;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+.b.p{background:linear-gradient(100deg,#c9a24a,#f0d58a,#c9a24a);color:#3a0f1d;font-weight:bold}
+.b.w{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.out{margin-top:14px;padding:12px;border-radius:10px;background:var(--in);border:1px dashed #8a6a2a;word-break:break-all;font-family:Consolas,monospace;font-size:14px}
+.prev{margin-top:10px;color:var(--mut);font-size:15px}
+.prev b{color:var(--gold);font-weight:normal}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.hint code{background:var(--in);padding:1px 6px;border-radius:5px;color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{border-bottom:1px solid #5a2a35;padding:8px 6px;text-align:left;vertical-align:middle}
+th{color:var(--gold);font-weight:normal}
+td .lk{word-break:break-all;font-family:Consolas,monospace;font-size:12px;color:var(--mut)}
+td .a{display:flex;gap:6px;flex-wrap:wrap}
+td .b{padding:6px 12px;font-size:13px}
+.err{color:#ff9d9d;font-size:14px;margin-top:8px}
+.ur{unicode-bidi:isolate}
+td.ur{font-size:17px;line-height:1.9}
+@media(max-width:600px){th:nth-child(3),td:nth-child(3){display:none}td .a{flex-direction:column;align-items:stretch}td .b{text-align:center}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#3a0f1d;padding:9px 20px;border-radius:30px;font-weight:bold;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+details summary{cursor:pointer;color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Invitation Link Banao</h1>
+  <p class="sub">Naam aik dafa likhein — link, lifafe ka tag aur card ke andar ka naam khud ban jayega</p>
+
+  <div class="box">
+    <label>Card ka web address (GitHub link) <small>— aik dafa sahi kar dein, yaad rahega</small></label>
+    <input id="base" placeholder="https://username.github.io/barat-card/">
+    <p class="hint">GitHub par yeh page khula ho to yeh khud bhar jata hai.</p>
+    <label>WhatsApp message <small>— {naam} aur {link} khud lag jayenge</small></label>
+    <textarea id="msg" style="min-height:96px"></textarea>
+  </div>
+
+  <div class="tabs"><button id="t1" class="on">Aik mehmaan</button><button id="t2">Bohat se mehmaan (list)</button></div>
+
+  <div class="box" id="p1">
+    <div class="g2">
+      <div><label>Naam (English mein) <small>— zaroori</small></label><input id="n" placeholder="Ali Raza" autocomplete="off"></div>
+      <div><label>Naam (Urdu mein) <small>— ikhtiyari</small></label><input id="u" class="ur" placeholder="علی رضا" autocomplete="off"></div>
+      <div><label>Laqab</label><select id="g"><option value="m">Janab … Sahab (mard)</option><option value="f">Mohtarma … Sahiba (khatoon)</option></select></div>
+      <div><label>Kis ke saath?</label><select id="c"><option value="1">Akele</option><option value="2">Hamrah ke saath</option><option value="f">Ahl-e-Khana ke saath</option></select></div>
+      <div><label>WhatsApp number <small>— ikhtiyari</small></label><input id="ph" inputmode="tel" placeholder="0300 1234567"></div>
+    </div>
+    <div id="o1" hidden>
+      <div class="out" id="lk"></div>
+      <div class="prev" id="pv"></div>
+      <div class="btns">
+        <button class="b p" id="cp">Link copy karein</button>
+        <a class="b w" id="wa" target="_blank" rel="noopener">WhatsApp par bhejein</a>
+        <a class="b" id="op" target="_blank" rel="noopener">Card dekhein</a>
+      </div>
+    </div>
+    <div class="err" id="e1"></div>
+  </div>
+
+  <div class="box" id="p2" hidden>
+    <label>Har line mein aik mehmaan likhein <small>— Excel se copy-paste bhi ho sakta hai</small></label>
+    <textarea id="bl" placeholder="Ali Raza, علی رضا, f, 03001234567
+Mohtarma Ayesha Khan, 2
+Usman Tariq, عثمان طارق
+Bilal Ahmad, 1, 03211234567"></textarea>
+    <details class="hint" style="margin-top:8px"><summary>Line kaise likhein?</summary>
+      <p class="hint">Har line mein comma ( , ) se alag karein. Tarteeb ki fikr na karein:</p>
+      <p class="hint">• <b>English naam</b> — zaroori (khatoon ho to shuru mein <code>Mohtarma</code> likhein)<br>
+      • <b>Urdu naam</b> — ikhtiyari<br>
+      • <b>Qism</b> — <code>1</code> akele, <code>2</code> hamrah ke saath, <code>f</code> ahl-e-khana ke saath (na likhein to <code>1</code>)<br>
+      • <b>WhatsApp number</b> — ikhtiyari</p>
+    </details>
+    <div class="btns"><button class="b p" id="gen">Links banayein</button><button class="b" id="ca" hidden>Saare links copy</button><button class="b" id="csv" hidden>Excel (CSV) download</button></div>
+    <div class="err" id="e2"></div>
+    <div id="tbw" hidden><table><thead><tr><th>#</th><th>Mehmaan</th><th>Link</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</div>
+<div class="toast" id="toast">Copy ho gaya ✓</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DEF_MSG="Assalam-o-Alaikum {naam},\nAap ko Aleeza aur Muhammad Haris ki Barat ki taqreeb mein dili dawat di jati hai.\nApna invitation card yahan dekhein:\n{link}";
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* base url: this page's folder when hosted, otherwise remembered value */
+var auto=/^https?:/.test(location.protocol)?location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/,""):"";
+$("base").value=get("bc_base")||auto;
+$("msg").value=get("bc_msg")||DEF_MSG;
+$("base").oninput=function(){put("bc_base",this.value.trim());upd()};
+$("msg").oninput=function(){put("bc_msg",this.value);upd()};
+
+function base(){var b=$("base").value.trim();if(!b)return "";if(!/^https?:\/\//i.test(b))b="https://"+b;b=b.replace(/index\.html?$/i,"");if(!/\/$/.test(b))b+="/";return b}
+var TITLE=/^(janab|jnab|mohtarma|muhtarma|mr|mrs|ms|miss)\.?\s+/i,TAIL=/\s+(sahab|sahib|saheb|sahiba|sahiba|sb)\.?$/i;
+function clean(n){n=n.trim().replace(/\s+/g," ");var f=false,m;while((m=TITLE.exec(n))){if(/^(mohtarma|muhtarma|mrs|ms|miss)/i.test(m[1]))f=true;n=n.slice(m[0].length)}n=n.replace(TAIL,"");return {n:n,f:f}}
+function cleanU(u){return u.trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"").replace(/\s+(صاحبہ|صاحب)$/,"")}
+function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p=p.slice(2);if(/^0/.test(p))p="92"+p.slice(1);else if(/^3\d{9}$/.test(p))p="92"+p;return p}
+function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
+function make(o){
+  var s=slug(o.n);if(!s)return null;
+  var code=o.c+"-"+(o.f?"mohtarma-":"")+s;
+  if(o.u)code+="~"+encodeURIComponent(o.u.replace(/\s+/g,"-"));
+  var nm=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":" صاحب")):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" sahiba":" sahab"));
+  var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" sahiba":" sahab");
+  var link=base()+"#"+code;
+  var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{link\}/g,link);
+  var wa="https://wa.me/"+(o.p||"")+"?text="+encodeURIComponent(txt);
+  return {link:link,tag:nm,sub:o.c==="2"?(o.u?"بمع ہمراہ":"ba-maa hamrah"):(o.c==="f"?(o.u?"بمع اہلِ خانہ":"ba-maa ahl-e-khana"):""),wa:wa,greet:greet}
+}
+function toast(){var t=$("toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1300)}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(toast,function(){fb(t)})}else fb(t)}
+function fb(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast()}catch(e){}a.remove()}
+
+/* single */
+function upd(){
+  if(!$("p2").hidden){return}
+  var cn=clean($("n").value),f=$("g").value==="f"||cn.f;
+  if(cn.f)$("g").value="f";
+  $("e1").textContent="";
+  if(!cn.n){$("o1").hidden=true;return}
+  if(!base()){$("o1").hidden=true;$("e1").textContent="Upar card ka web address (GitHub link) likhein.";return}
+  var r=make({n:cn.n,u:cleanU($("u").value),f:f,c:$("c").value,p:phone($("ph").value)});
+  if(!r){$("o1").hidden=true;$("e1").textContent="English naam mein kam az kam aik harf (a–z) likhein.";return}
+  $("lk").textContent=r.link;$("wa").href=r.wa;$("op").href=r.link;
+  $("pv").innerHTML="Tag par: <b class=\""+(/[؀-ۿ]/.test(r.tag)?"ur":"")+"\"></b>";
+  $("pv").querySelector("b").textContent=r.tag+(r.sub?" — "+r.sub:"");
+  $("o1").hidden=false;
+  $("o1").dataset.link=r.link
+}
+["n","u","g","c","ph"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
+$("cp").onclick=function(){copy($("o1").dataset.link)};
+
+/* tabs */
+$("t1").onclick=function(){$("t1").classList.add("on");$("t2").classList.remove("on");$("p1").hidden=false;$("p2").hidden=true;upd()};
+$("t2").onclick=function(){$("t2").classList.add("on");$("t1").classList.remove("on");$("p2").hidden=false;$("p1").hidden=true};
+
+/* bulk */
+var rows=[];
+$("bl").value=get("bc_list")||"";
+$("bl").oninput=function(){put("bc_list",this.value)};
+$("gen").onclick=function(){
+  $("e2").textContent="";rows=[];var bad=[];
+  if(!base()){$("e2").textContent="Upar card ka web address (GitHub link) likhein.";return}
+  $("bl").value.split(/\r?\n/).forEach(function(line,i){
+    if(!line.trim())return;
+    var parts=line.split(/[,\t;،]/).map(function(x){return x.trim()}).filter(Boolean),o={n:"",u:"",c:"1",p:"",f:false};
+    parts.forEach(function(x){
+      if(/[؀-ۿ]/.test(x)){o.u=cleanU(x)}
+      else if(/^(1|2|f|akele|akela|single|hamrah|family|ahl-e-khana)$/i.test(x)){var k=x.toLowerCase();o.c=(k==="2"||k==="hamrah")?"2":((k==="f"||k==="family"||k==="ahl-e-khana")?"f":"1")}
+      else if(/^[+\d][\d\s-]{8,}$/.test(x)){o.p=phone(x)}
+      else if(!o.n){var cn=clean(x);o.n=cn.n;o.f=cn.f}
+    });
+    var r=o.n?make(o):null;
+    if(r){r.o=o;rows.push(r)}else bad.push(i+1)
+  });
+  var tb=$("tb");tb.innerHTML="";
+  rows.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+(i+1)+"</td><td></td><td><span class=\"lk\"></span></td><td><div class=\"a\"><button class=\"b p\">Copy</button><a class=\"b w\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><a class=\"b\" target=\"_blank\" rel=\"noopener\">Dekhein</a></div></td>";
+    var td=tr.children;td[1].textContent=r.tag+(r.sub?" — "+r.sub:"");if(r.o.u)td[1].className="ur";
+    td[2].firstChild.textContent=r.link;
+    var a=td[3].firstChild.children;a[0].onclick=function(){copy(r.link)};a[1].href=r.wa;a[2].href=r.link;
+    tb.appendChild(tr)
+  });
+  $("tbw").hidden=!rows.length;$("ca").hidden=!rows.length;$("csv").hidden=!rows.length;
+  if(bad.length)$("e2").textContent="Yeh lines samajh nahi aayin (English naam zaroori hai): "+bad.join(", ");
+  if(!rows.length&&!bad.length)$("e2").textContent="Pehle list mein naam likhein."
+};
+$("ca").onclick=function(){copy(rows.map(function(r){return r.greet+" — "+r.link}).join("\n"))};
+$("csv").onclick=function(){
+  var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+  var out="﻿"+["#","Naam","Tag par","Qism","WhatsApp","Link","WhatsApp link"].map(q).join(",")+"\n";
+  rows.forEach(function(r,i){out+=[i+1,r.greet,r.tag,r.o.c==="1"?"Akele":(r.o.c==="2"?"Hamrah":"Ahl-e-Khana"),r.o.p,r.link,r.wa].map(q).join(",")+"\n"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv;charset=utf-8"}));a.download="barat-invitation-links.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)
+};
+upd();
+})();
+</script>
+</body>
+</html>
