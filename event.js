@@ -21,13 +21,13 @@ window.EVENT={
   "title": "Barat",
   "day": "Saturday",
   "date": "26 December 2026",
-  "time": "Evening 5:30 PM",
+  "time": "5:30 PM – 8:30 PM",
   "note": "",
   "venue": "Royal Bambeeno Banquet",
   "address": "Main Narwala Road, Raja Colony, Faisalabad",
   "map": "https://maps.app.goo.gl/rYygKFC3QuR6wj8R8",
   "start": "2026-12-26T17:30:00+05:00",
-  "end": "2026-12-26T22:00:00+05:00"
+  "end": "2026-12-26T20:30:00+05:00"
  },
  "contacts": [
   {
