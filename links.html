@@ -55,6 +55,7 @@ td.ur{font-size:17px;line-height:1.9}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 details summary{cursor:pointer;color:var(--gold)}
+.wam{margin-top:10px;padding:10px 12px;border-radius:10px 10px 10px 2px;background:#005c4b;color:#e9edef;font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap;word-break:break-all;max-width:340px}
 </style>
 </head>
 <body>
@@ -92,7 +93,7 @@ details summary{cursor:pointer;color:var(--gold)}
       <div class="out" id="lk"></div>
       <div class="prev" id="pv"></div>
       <div class="btns">
-        <button class="b p" id="cp">Link copy karein</button>
+        <button class="b p" id="cp">Message + link copy</button>
         <a class="b w" id="wa" target="_blank" rel="noopener">WhatsApp par bhejein</a>
         <a class="b" id="op" target="_blank" rel="noopener">Card dekhein</a>
       </div>
@@ -126,7 +127,8 @@ Bilal Ahmad, 1, 03211234567"></textarea>
 (function(){
 var $=function(i){return document.getElementById(i)};
 var OLD_MSG="Assalam-o-Alaikum {naam},\nAap ko Aleeza aur Muhammad Haris ki Barat ki taqreeb mein dili dawat di jati hai.\nApna invitation card yahan dekhein:\n{link}";
-var DEF_MSG="Assalam-o-Alaikum {naam},\nAap ko Aleeza aur Muhammad Haris ki {taqreeb} mein dili dawat di jati hai.\nApna invitation card yahan dekhein:\n{link}";
+var MID_MSG="Assalam-o-Alaikum {naam},\nAap ko Aleeza aur Muhammad Haris ki {taqreeb} mein dili dawat di jati hai.\nApna invitation card yahan dekhein:\n{link}";
+var DEF_MSG="Assalam-o-Alaikum {naam} 🌸\nAap ke liye dawat nama 💌\n{link}";
 var EVN={mb:"Mehndi aur Barat ki taqreeb",b:"Barat ki taqreeb",m:"Mehndi (Rasm-e-Hina) ki taqreeb"},EVT={mb:"Rasm-e-Hina aur Barat",b:"Barat",m:"Rasm-e-Hina"},EVU={mb:"رسمِ حنا و بارات",b:"بارات",m:"رسمِ حنا"};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -134,7 +136,7 @@ function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 /* base url: this page's folder when hosted, otherwise remembered value */
 var auto=/^https?:/.test(location.protocol)?location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/,""):"";
 $("base").value=get("bc_base")||auto;
-var _sm=get("bc_msg");$("msg").value=(!_sm||_sm===OLD_MSG)?DEF_MSG:_sm;
+var _sm=get("bc_msg");$("msg").value=(!_sm||_sm===OLD_MSG||_sm===MID_MSG)?DEF_MSG:_sm;
 $("base").oninput=function(){put("bc_base",this.value.trim());upd()};
 $("msg").oninput=function(){put("bc_msg",this.value);upd()};
 
@@ -155,11 +157,11 @@ function make(o){
     if(!ent&&key!==base0)ent={r:rn}; }
   var e=o.e||"mb"; var code=e+o.c+"-"+key;
   var nm=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":" صاحب")):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" sahiba":" sahab"));
-  var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" sahiba":" sahab");
-  var link=base()+"#"+code;
+  var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" Sahiba":" Sb");
+  var link=base()+"?"+code;
   var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{taqreeb\}/g,EVN[e]).replace(/\{link\}/g,link);
   var wa="https://wa.me/"+(o.p||"")+"?text="+encodeURIComponent(txt);
-  return {e:e,evl:o.u?EVU[e]:EVT[e],key:key,ent:ent,link:link,tag:nm,sub:o.c==="2"?(o.u?"بمع ہمراہ":"ba-maa hamrah"):(o.c==="f"?(o.u?"بمع اہلِ خانہ":"ba-maa ahl-e-khana"):""),wa:wa,greet:greet}
+  return {txt:txt,e:e,evl:o.u?EVU[e]:EVT[e],key:key,ent:ent,link:link,tag:nm,sub:o.c==="2"?(o.u?"بمع ہمراہ":"ba-maa hamrah"):(o.c==="f"?(o.u?"بمع اہلِ خانہ":"ba-maa ahl-e-khana"):""),wa:wa,greet:greet}
 }
 var SITE=window.NAMES||{},DB={};
 try{DB=JSON.parse(get("bc_names")||"{}")||{}}catch(e){DB={}}
@@ -188,6 +190,7 @@ function upd(){
   $("lk").textContent=r.link;$("wa").href=r.wa;$("op").href=r.link;
   $("pv").innerHTML="Tag par: <b class=\""+(/[؀-ۿ]/.test(r.tag)?"ur":"")+"\"></b>";
   $("pv").querySelector("b").textContent=r.tag+(r.sub?" — "+r.sub:"")+" · "+r.evl;
+  var mb=document.createElement("div");mb.className="wam";mb.textContent=r.txt;$("pv").appendChild(mb);
   $("o1").hidden=false;
   $("o1").dataset.link=r.link;cur=r;
 }
@@ -195,7 +198,7 @@ $("u").addEventListener("change",function(){var v=fixU(this.value);if(v!==this.v
 try{var _e=get("bc_ev");if(_e){$("ev").value=_e;$("ev2").value=_e}}catch(e){}
 $("ev").addEventListener("change",function(){put("bc_ev",this.value)});$("ev2").addEventListener("change",function(){put("bc_ev",this.value)});
 ["n","u","g","c","ph","ev"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
-$("cp").onclick=function(){commit(cur);copy($("o1").dataset.link)};
+$("cp").onclick=function(){commit(cur);copy(cur&&cur.txt?cur.txt:$("o1").dataset.link)};
 $("wa").addEventListener("click",function(){commit(cur)});$("op").addEventListener("click",function(){commit(cur)});
 
 /* tabs */
@@ -228,14 +231,14 @@ $("gen").onclick=function(){
     tr.innerHTML="<td>"+(i+1)+"</td><td></td><td><span class=\"lk\"></span></td><td><div class=\"a\"><button class=\"b p\">Copy</button><a class=\"b w\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><a class=\"b\" target=\"_blank\" rel=\"noopener\">Dekhein</a></div></td>";
     var td=tr.children;td[1].textContent=r.tag+(r.sub?" — "+r.sub:"")+" · "+r.evl;if(r.o.u)td[1].className="ur";
     td[2].firstChild.textContent=r.link;
-    var a=td[3].firstChild.children;a[0].onclick=function(){copy(r.link)};a[1].href=r.wa;a[2].href=r.link;
+    var a=td[3].firstChild.children;a[0].onclick=function(){copy(r.txt||r.link)};a[1].href=r.wa;a[2].href=r.link;
     tb.appendChild(tr)
   });
   $("tbw").hidden=!rows.length;$("ca").hidden=!rows.length;$("csv").hidden=!rows.length;
   if(bad.length)$("e2").textContent="Yeh lines samajh nahi aayin (English naam zaroori hai): "+bad.join(", ");
   if(!rows.length&&!bad.length)$("e2").textContent="Pehle list mein naam likhein."
 };
-$("ca").onclick=function(){copy(rows.map(function(r){return r.greet+" — "+r.link}).join("\n"))};
+$("ca").onclick=function(){copy(rows.map(function(r){return r.txt}).join("\n\n"))};
 $("csv").onclick=function(){
   var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
   var out="﻿"+["#","Naam","Tag par","Qism","Taqreeb","WhatsApp","Link","WhatsApp link"].map(q).join(",")+"\n";
