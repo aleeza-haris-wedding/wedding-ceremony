@@ -14,7 +14,8 @@ window.EVENT={
   "venue": "",
   "address": "",
   "map": "",
-  "start": "2026-12-25T18:00:00+05:00"
+  "start": "2026-12-25T18:00:00+05:00",
+  "end": "2026-12-25T22:00:00+05:00"
  },
  "barat": {
   "title": "Barat",
@@ -25,7 +26,8 @@ window.EVENT={
   "venue": "Royal Bambeeno Banquet",
   "address": "Main Narwala Road, Raja Colony, Faisalabad",
   "map": "https://maps.app.goo.gl/rYygKFC3QuR6wj8R8",
-  "start": "2026-12-26T17:30:00+05:00"
+  "start": "2026-12-26T17:30:00+05:00",
+  "end": "2026-12-26T22:00:00+05:00"
  },
  "contacts": [
   {
@@ -39,6 +41,7 @@ window.EVENT={
   {
    "name": "Akhlaq Ahmad",
    "role": "Organizer",
+   "photo": "akhlaq.jpg",
    "phones": [
     "0321-6090500"
    ]
