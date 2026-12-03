@@ -557,7 +557,7 @@ setT(5);
 /* guest name: #1-name (1=aik fard, 2=do afraad, f=family) ya window.GUEST */
 var UR={"akhlaq": "اخلاق"};
 (function(){
-  var h=window.GUEST||(location.hash||"").replace("#",""),uq="";
+  var h=window.GUEST||(location.hash||"").replace("#","")||(location.search||"").replace(/^\?/,"").split("&")[0],uq="";
   try{h=decodeURIComponent(h)}catch(e){}
   var k=h.indexOf("~");if(k>-1){uq=h.slice(k+1).replace(/[-_+]+/g," ").replace(/\s+/g," ").trim();h=h.slice(0,k)}
   var m=/^(mb|m|b)?([12f])-([a-z0-9-]+)$/i.exec(h);
